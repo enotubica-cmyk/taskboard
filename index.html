@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskBoard — Доска задач</title>
+  <meta name="description" content="Простая доска задач для управления проектами. Добавляйте, редактируйте и удаляйте задачи." />
+  <meta name="keywords" content="задачи, планировщик, доска задач, todo, taskboard" />
+
+  <!-- Open Graph для соцсетей -->
+  <meta property="og:title" content="TaskBoard — Доска задач" />
+  <meta property="og:description" content="Управляйте задачами удобно и просто." />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630?text=TaskBoard" />
+
+  <!-- Font Awesome иконки -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Наши стили -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo">
+        <i class="fa-solid fa-table-columns"></i>
+        <span>TaskBoard</span>
+      </div>
+
+      <!-- Навигация -->
+      <nav class="nav">
+        <a href="#board" class="nav__link">Доска</a>
+        <a href="#about" class="nav__link">О проекте</a>
+        <a href="#video" class="nav__link">Видео</a>
+      </nav>
+
+      <!-- Счётчик посещений -->
+      <div class="visits">
+        <i class="fa-solid fa-eye"></i>
+        <span id="visitCount">0</span> визитов
+      </div>
+    </div>
+  </header>
+
+  <!-- Главная секция -->
+  <section class="hero">
+    <h1 class="hero__title fade-in">Управляй задачами легко</h1>
+    <p class="hero__sub fade-in">Добавляй, редактируй и удаляй задачи. Всё сохраняется автоматически.</p>
+    <button class="btn btn--primary fade-in" id="openAddModal">
+      <i class="fa-solid fa-plus"></i> Добавить задачу
+    </button>
+  </section>
+
+  <!-- Поиск и фильтры -->
+  <section class="controls">
+    <input type="text" id="searchInput" class="controls__search" placeholder="Поиск по задачам..." />
+    <select id="filterSelect" class="controls__filter">
+      <option value="all">Все</option>
+      <option value="todo">В работе</option>
+      <option value="done">Готово</option>
+    </select>
+  </section>
+
+  <!-- Доска задач -->
+  <section class="board" id="board">
+    <div class="column" id="col-todo">
+      <h2 class="column__title"><i class="fa-solid fa-clock"></i> В работе</h2>
+      <div class="task-list" id="list-todo"></div>
+    </div>
+    <div class="column" id="col-done">
+      <h2 class="column__title"><i class="fa-solid fa-check"></i> Готово</h2>
+      <div class="task-list" id="list-done"></div>
+    </div>
+  </section>
+
+  <!-- О проекте -->
+  <section class="about" id="about">
+    <h2>О проекте</h2>
+    <p>
+      TaskBoard — простое приложение для управления задачами. Создано как учебный проект.
+      Задачи сохраняются в браузере (localStorage), поэтому они не пропадут после перезагрузки страницы.
+    </p>
+
+    <!-- 3D карточка-фича -->
+    <div class="features">
+      <div class="card-3d">
+        <div class="card-3d__inner">
+          <div class="card-3d__front">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <p>Автосохранение</p>
+          </div>
+          <div class="card-3d__back">
+            <p>Данные сохраняются в localStorage — даже после перезагрузки всё на месте.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-3d">
+        <div class="card-3d__inner">
+          <div class="card-3d__front">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <p>Адаптивность</p>
+          </div>
+          <div class="card-3d__back">
+            <p>Работает на телефоне, планшете и компьютере.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-3d">
+        <div class="card-3d__inner">
+          <div class="card-3d__front">
+            <i class="fa-solid fa-filter"></i>
+            <p>Фильтрация</p>
+          </div>
+          <div class="card-3d__back">
+            <p>Ищи задачи по названию или фильтруй по статусу.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Видео секция -->
+  <section class="video-section" id="video">
+    <h2>Как это работает</h2>
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        title="Демонстрация TaskBoard"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>© 2024 TaskBoard. Учебный проект.</p>
+  </footer>
+
+  <!-- Модальное окно: добавить / редактировать задачу -->
+  <div class="modal" id="taskModal">
+    <div class="modal__box">
+      <button class="modal__close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="modalTitle">Новая задача</h3>
+
+      <label>Название *</label>
+      <input type="text" id="taskName" placeholder="Название задачи" />
+      <span class="error" id="nameError"></span>
+
+      <label>Описание</label>
+      <textarea id="taskDesc" placeholder="Описание (необязательно)"></textarea>
+
+      <label>Приоритет</label>
+      <select id="taskPriority">
+        <option value="low">Низкий</option>
+        <option value="medium">Средний</option>
+        <option value="high">Высокий</option>
+      </select>
+
+      <label>Статус</label>
+      <select id="taskStatus">
+        <option value="todo">В работе</option>
+        <option value="done">Готово</option>
+      </select>
+
+      <button class="btn btn--primary" id="saveTask">Сохранить</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно: подтверждение удаления -->
+  <div class="modal" id="confirmModal">
+    <div class="modal__box">
+      <h3>Удалить задачу?</h3>
+      <p>Это действие нельзя отменить.</p>
+      <div class="modal__actions">
+        <button class="btn btn--danger" id="confirmDelete">Удалить</button>
+        <button class="btn" id="cancelDelete">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay для модалок -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Наш скрипт -->
+  <script src="app.js"></script>
+  <script src="ui.js"></script>
+  <script src="utils.js"></script>
+  <script src="script.js"></script>
+
+  <!--
+    ЯНДЕКС МЕТРИКА — вставьте код ниже после получения счётчика на metrika.yandex.ru
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){ ... })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "XXXXXXXX");
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  -->
+</body>
+</html>
