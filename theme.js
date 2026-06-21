@@ -1,14 +1,8 @@
-// =====================
-// theme.js — тёмная тема и кастомный курсор
-// =====================
-
 document.addEventListener('DOMContentLoaded', function () {
 
-  // ---- Тёмная тема ----
   const themeToggle = document.getElementById('themeToggle');
   const themeIcon = themeToggle.querySelector('i');
 
-  // Применяем сохранённую тему при загрузке
   const savedTheme = localStorage.getItem('taskboard_theme') || 'light';
   applyTheme(savedTheme);
 
@@ -29,11 +23,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // ---- Кастомный курсор ----
   const dot = document.getElementById('cursorDot');
   const ring = document.getElementById('cursorRing');
 
-  // Только для устройств с мышью (на телефонах курсор скрыт через CSS)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
     let ringX = 0, ringY = 0;
@@ -42,12 +34,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('mousemove', function (e) {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      // Точка следует мгновенно
       dot.style.left = mouseX + 'px';
       dot.style.top = mouseY + 'px';
     });
 
-    // Кольцо плавно "догоняет" точку — анимационный цикл
     function animateRing() {
       ringX += (mouseX - ringX) * 0.15;
       ringY += (mouseY - ringY) * 0.15;
@@ -57,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     animateRing();
 
-    // Увеличиваем кольцо над кликабельными элементами
     const hoverTargets = 'a, button, input, select, textarea, .task-card';
     document.addEventListener('mouseover', function (e) {
       if (e.target.closest(hoverTargets)) {

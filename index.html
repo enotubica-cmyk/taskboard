@@ -7,20 +7,16 @@
   <meta name="description" content="Простая доска задач для управления проектами. Добавляйте, редактируйте и удаляйте задачи." />
   <meta name="keywords" content="задачи, планировщик, доска задач, todo, taskboard" />
 
-  <!-- Open Graph для соцсетей -->
   <meta property="og:title" content="TaskBoard — Доска задач" />
   <meta property="og:description" content="Управляйте задачами удобно и просто." />
   <meta property="og:image" content="https://via.placeholder.com/1200x630?text=TaskBoard" />
 
-  <!-- Font Awesome иконки -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-  <!-- Наши стили -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Шапка сайта -->
   <header class="header">
     <div class="header__inner">
       <div class="logo">
@@ -28,31 +24,26 @@
         <span>TaskBoard</span>
       </div>
 
-      <!-- Навигация -->
       <nav class="nav">
         <a href="#board" class="nav__link">Доска</a>
         <a href="#about" class="nav__link">О проекте</a>
         <a href="#video" class="nav__link">Видео</a>
       </nav>
 
-      <!-- Счётчик посещений -->
       <div class="visits">
         <i class="fa-solid fa-eye"></i>
         <span id="visitCount">0</span> визитов
       </div>
 
-      <!-- Переключатель темы -->
       <button class="theme-toggle" id="themeToggle" title="Переключить тему">
         <i class="fa-solid fa-moon"></i>
       </button>
     </div>
   </header>
 
-  <!-- Кастомный курсор -->
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
-  <!-- Главная секция -->
   <section class="hero">
     <h1 class="hero__title fade-in">Управляй задачами легко</h1>
     <p class="hero__sub fade-in">Добавляй, редактируй и удаляй задачи. Всё сохраняется автоматически.</p>
@@ -61,7 +52,6 @@
     </button>
   </section>
 
-  <!-- Поиск и фильтры -->
   <section class="controls">
     <input type="text" id="searchInput" class="controls__search" placeholder="Поиск по задачам..." />
     <select id="filterSelect" class="controls__filter">
@@ -71,7 +61,6 @@
     </select>
   </section>
 
-  <!-- Доска задач -->
   <section class="board" id="board">
     <div class="column" id="col-todo">
       <h2 class="column__title"><i class="fa-solid fa-clock"></i> В работе</h2>
@@ -83,7 +72,6 @@
     </div>
   </section>
 
-  <!-- О проекте -->
   <section class="about" id="about">
     <h2>О проекте</h2>
     <p>
@@ -91,7 +79,6 @@
       Задачи сохраняются в браузере (localStorage), поэтому они не пропадут после перезагрузки страницы.
     </p>
 
-    <!-- 3D карточка-фича -->
     <div class="features">
       <div class="card-3d">
         <div class="card-3d__inner">
@@ -129,7 +116,6 @@
     </div>
   </section>
 
-  <!-- Видео секция -->
   <section class="video-section" id="video">
     <h2>Как это работает</h2>
     <div class="video-wrapper">
@@ -141,12 +127,10 @@
     </div>
   </section>
 
-  <!-- Подвал -->
   <footer class="footer">
-    <p>© 2024 TaskBoard. Учебный проект.</p>
+    <p>© 2026 TaskBoard. Учебный проект.</p>
   </footer>
 
-  <!-- Модальное окно: добавить / редактировать задачу -->
   <div class="modal" id="taskModal">
     <div class="modal__box">
       <button class="modal__close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
@@ -176,7 +160,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно: подтверждение удаления -->
   <div class="modal" id="confirmModal">
     <div class="modal__box">
       <h3>Удалить задачу?</h3>
@@ -188,10 +171,8 @@
     </div>
   </div>
 
-  <!-- Overlay для модалок -->
   <div class="overlay" id="overlay"></div>
 
-  <!-- Наш скрипт -->
   <script src="app.js"></script>
   <script src="ui.js"></script>
   <script src="utils.js"></script>
