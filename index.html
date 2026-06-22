@@ -6,110 +6,139 @@
   <title>TaskBoard — Доска задач</title>
   <meta name="description" content="Простая доска задач для управления проектами. Добавляйте, редактируйте и удаляйте задачи." />
   <meta name="keywords" content="задачи, планировщик, доска задач, todo, taskboard" />
-
   <meta property="og:title" content="TaskBoard — Доска задач" />
   <meta property="og:description" content="Управляйте задачами удобно и просто." />
   <meta property="og:image" content="https://via.placeholder.com/1200x630?text=TaskBoard" />
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
   <header class="header">
     <div class="header__inner">
       <div class="logo">
-        <i class="fa-solid fa-table-columns"></i>
-        <span>TaskBoard</span>
+        <div class="logo__icon">
+          <i class="fa-solid fa-table-columns"></i>
+        </div>
+        <span class="logo__text">Task<span>Board</span></span>
       </div>
-
       <nav class="nav">
         <a href="#board" class="nav__link">Доска</a>
         <a href="#about" class="nav__link">О проекте</a>
         <a href="#video" class="nav__link">Видео</a>
       </nav>
-
-      <div class="visits">
-        <i class="fa-solid fa-eye"></i>
-        <span id="visitCount">0</span> визитов
+      <div class="header__right">
+        <div class="visits">
+          <i class="fa-solid fa-eye"></i>
+          <span id="visitCount">0</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Переключить тему">
+          <i class="fa-solid fa-moon"></i>
+        </button>
       </div>
-
-      <button class="theme-toggle" id="themeToggle" title="Переключить тему">
-        <i class="fa-solid fa-moon"></i>
-      </button>
     </div>
   </header>
 
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
   <section class="hero">
-    <h1 class="hero__title fade-in">Управляй задачами легко</h1>
-    <p class="hero__sub fade-in">Добавляй, редактируй и удаляй задачи. Всё сохраняется автоматически.</p>
-    <button class="btn btn--primary fade-in" id="openAddModal">
-      <i class="fa-solid fa-plus"></i> Добавить задачу
-    </button>
+    <div class="hero__content">
+      <div class="hero__tag fade-in">✦ Управление задачами</div>
+      <h1 class="hero__title fade-in">Делай больше.<br>Думай меньше.</h1>
+      <p class="hero__sub fade-in">Добавляй задачи, расставляй приоритеты — всё сохраняется автоматически.</p>
+      <button class="btn btn--primary fade-in" id="openAddModal">
+        <i class="fa-solid fa-plus"></i> Новая задача
+      </button>
+    </div>
+    <div class="hero__visual fade-in">
+      <div class="hero__card">
+        <div class="hero__card-dot hero__card-dot--red"></div>
+        <div class="hero__card-line" style="width:70%"></div>
+        <div class="hero__card-line" style="width:45%"></div>
+        <span class="hero__card-badge">Высокий</span>
+      </div>
+      <div class="hero__card hero__card--offset">
+        <div class="hero__card-dot hero__card-dot--green"></div>
+        <div class="hero__card-line" style="width:55%"></div>
+        <div class="hero__card-line" style="width:35%"></div>
+        <span class="hero__card-badge hero__card-badge--done">Готово</span>
+      </div>
+    </div>
   </section>
 
   <section class="controls">
-    <input type="text" id="searchInput" class="controls__search" placeholder="Поиск по задачам..." />
-    <select id="filterSelect" class="controls__filter">
-      <option value="all">Все</option>
-      <option value="todo">В работе</option>
-      <option value="done">Готово</option>
-    </select>
+    <div class="controls__inner">
+      <div class="controls__search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" class="controls__search" placeholder="Поиск задач..." />
+      </div>
+      <select id="filterSelect" class="controls__filter">
+        <option value="all">Все задачи</option>
+        <option value="todo">В работе</option>
+        <option value="done">Готово</option>
+      </select>
+    </div>
   </section>
 
   <section class="board" id="board">
-    <div class="column" id="col-todo">
-      <h2 class="column__title"><i class="fa-solid fa-clock"></i> В работе</h2>
+    <div class="column">
+      <div class="column__header">
+        <div class="column__dot column__dot--blue"></div>
+        <h2 class="column__title">В работе</h2>
+        <span class="column__count" id="count-todo">0</span>
+      </div>
       <div class="task-list" id="list-todo"></div>
     </div>
-    <div class="column" id="col-done">
-      <h2 class="column__title"><i class="fa-solid fa-check"></i> Готово</h2>
+    <div class="column">
+      <div class="column__header">
+        <div class="column__dot column__dot--green"></div>
+        <h2 class="column__title">Готово</h2>
+        <span class="column__count" id="count-done">0</span>
+      </div>
       <div class="task-list" id="list-done"></div>
     </div>
   </section>
 
   <section class="about" id="about">
-    <h2>О проекте</h2>
-    <p>
-      TaskBoard — простое приложение для управления задачами. Создано как учебный проект.
-      Задачи сохраняются в браузере (localStorage), поэтому они не пропадут после перезагрузки страницы.
-    </p>
-
-    <div class="features">
-      <div class="card-3d">
-        <div class="card-3d__inner">
-          <div class="card-3d__front">
-            <i class="fa-solid fa-floppy-disk"></i>
-            <p>Автосохранение</p>
-          </div>
-          <div class="card-3d__back">
-            <p>Данные сохраняются в localStorage — даже после перезагрузки всё на месте.</p>
+    <div class="about__inner">
+      <div class="about__text">
+        <p class="about__label">О проекте</p>
+        <h2 class="about__title">Всё что нужно — и ничего лишнего</h2>
+        <p class="about__desc">TaskBoard — учебный проект. Задачи хранятся прямо в браузере, ничего не нужно устанавливать.</p>
+      </div>
+      <div class="features">
+        <div class="card-3d">
+          <div class="card-3d__inner">
+            <div class="card-3d__front">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <p>Автосохранение</p>
+            </div>
+            <div class="card-3d__back">
+              <p>Данные в localStorage — ничего не пропадёт после перезагрузки.</p>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="card-3d">
-        <div class="card-3d__inner">
-          <div class="card-3d__front">
-            <i class="fa-solid fa-mobile-screen"></i>
-            <p>Адаптивность</p>
-          </div>
-          <div class="card-3d__back">
-            <p>Работает на телефоне, планшете и компьютере.</p>
+        <div class="card-3d">
+          <div class="card-3d__inner">
+            <div class="card-3d__front">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <p>Адаптивность</p>
+            </div>
+            <div class="card-3d__back">
+              <p>Одинаково хорошо работает на телефоне, планшете и компьютере.</p>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="card-3d">
-        <div class="card-3d__inner">
-          <div class="card-3d__front">
-            <i class="fa-solid fa-filter"></i>
-            <p>Фильтрация</p>
-          </div>
-          <div class="card-3d__back">
-            <p>Ищи задачи по названию или фильтруй по статусу.</p>
+        <div class="card-3d">
+          <div class="card-3d__inner">
+            <div class="card-3d__front">
+              <i class="fa-solid fa-filter"></i>
+              <p>Фильтрация</p>
+            </div>
+            <div class="card-3d__back">
+              <p>Ищи задачи по названию или фильтруй по статусу.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -117,53 +146,61 @@
   </section>
 
   <section class="video-section" id="video">
-    <h2>Как это работает</h2>
+    <p class="about__label" style="text-align:center">Видео</p>
+    <h2 class="about__title" style="text-align:center;margin-bottom:32px">Как это работает</h2>
     <div class="video-wrapper">
-      <iframe
-        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-        title="Демонстрация TaskBoard"
-        allowfullscreen
-      ></iframe>
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Демонстрация TaskBoard" allowfullscreen></iframe>
     </div>
   </section>
 
   <footer class="footer">
-    <p>© 2026 TaskBoard. Учебный проект.</p>
+    <div class="footer__inner">
+      <div class="logo">
+        <div class="logo__icon"><i class="fa-solid fa-table-columns"></i></div>
+        <span class="logo__text">Task<span>Board</span></span>
+      </div>
+      <p>© 2026 TaskBoard. Учебный проект.</p>
+    </div>
   </footer>
 
   <div class="modal" id="taskModal">
     <div class="modal__box">
-      <button class="modal__close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
-      <h3 id="modalTitle">Новая задача</h3>
-
+      <div class="modal__head">
+        <h3 id="modalTitle">Новая задача</h3>
+        <button class="modal__close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
       <label>Название *</label>
       <input type="text" id="taskName" placeholder="Название задачи" />
       <span class="error" id="nameError"></span>
-
       <label>Описание</label>
       <textarea id="taskDesc" placeholder="Описание (необязательно)"></textarea>
-
-      <label>Приоритет</label>
-      <select id="taskPriority">
-        <option value="low">Низкий</option>
-        <option value="medium">Средний</option>
-        <option value="high">Высокий</option>
-      </select>
-
-      <label>Статус</label>
-      <select id="taskStatus">
-        <option value="todo">В работе</option>
-        <option value="done">Готово</option>
-      </select>
-
+      <div class="modal__row">
+        <div>
+          <label>Приоритет</label>
+          <select id="taskPriority">
+            <option value="low">Низкий</option>
+            <option value="medium">Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </div>
+        <div>
+          <label>Статус</label>
+          <select id="taskStatus">
+            <option value="todo">В работе</option>
+            <option value="done">Готово</option>
+          </select>
+        </div>
+      </div>
       <button class="btn btn--primary" id="saveTask">Сохранить</button>
     </div>
   </div>
 
   <div class="modal" id="confirmModal">
     <div class="modal__box">
-      <h3>Удалить задачу?</h3>
-      <p>Это действие нельзя отменить.</p>
+      <div class="modal__head">
+        <h3>Удалить задачу?</h3>
+      </div>
+      <p style="color:var(--color-text-light);margin-bottom:24px">Это действие нельзя отменить.</p>
       <div class="modal__actions">
         <button class="btn btn--danger" id="confirmDelete">Удалить</button>
         <button class="btn" id="cancelDelete">Отмена</button>
@@ -173,11 +210,7 @@
 
   <div class="overlay" id="overlay"></div>
 
-  <script src="app.js"></script>
-  <script src="ui.js"></script>
-  <script src="utils.js"></script>
-  <script src="script.js"></script>
-  <script src="theme.js"></script>
+  <script src="main.js"></script>
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
